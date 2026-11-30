@@ -81,10 +81,17 @@ const i18Obj = {
     }
 }
 
-let changeLanguage = document.querySelectorAll('[data-i18]');
+const changeLanguage = document.querySelectorAll('[data-i18]');
 
-function getTranslate(key) {
-    changeLanguage.forEach(elements => {
-        elements.textContent = i18Obj[key][elements.dataset.i18];
-    })
+function getTranslate(lang) {
+    const dict = i18Obj[lang];
+    if (!dict) return false;
+    changeLanguage.forEach(element => {
+        element.textContent = dict[element.dataset.i18];
+    });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(link => {
+        link.classList.toggle('active', link.dataset.lang === lang);
+    });
+    return true;
 }

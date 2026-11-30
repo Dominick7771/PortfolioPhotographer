@@ -1,13 +1,28 @@
 //selector variables
-let menu = document.querySelector(".menu");
-let close_menu = document.querySelector(".close_menu");
-let createMenu = document.querySelector(".menu_nav");
-let nav_menu = document.querySelector(".nav_menu");
-let portfolioPhoto = document.querySelector(".portfolioPhoto");
-let albumBtnDark = document.querySelector(".albumBtnDark");
-let albumBtnLight = document.querySelector(".albumBtnLight");
-let navList = document.querySelector(".language");
-let themeSelector = document.querySelector(".themeDark");
+const menu = document.querySelector(".menu");
+const close_menu = document.querySelector(".close_menu");
+const createMenu = document.querySelector(".menu_nav");
+const nav_menu = document.querySelector(".nav_menu");
+const portfolioPhoto = document.querySelector(".portfolioPhoto");
+const albumButtons = document.querySelector(".album-buttons");
+const navList = document.querySelector(".language");
+
+const storage = {
+    get(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch (e) {
+            return null;
+        }
+    },
+    set(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        } catch (e) {
+            // storage unavailable (private mode, blocked cookies) - ignore
+        }
+    }
+};
 
 addImg("autumn");
 
@@ -28,31 +43,36 @@ function addImg(photos) {
     }
 }
 
-function iteration(first, second, count) {
-    for (let i = 0; i < count; i++) {
-        first[i].textContent = second[i];
-    }
-}
+applyTheme(currentTheme());
+getTranslate(storage.get("lang") || "en");
 
-
-themeSelector.addEventListener("click", changeThemes);
-
-navList.addEventListener("click", function (event) {
-    getTranslate(event.target.textContent)
+themeToggle.addEventListener("click", function () {
+    const next = currentTheme() === "light" ? "dark" : "light";
+    applyTheme(next);
+    storage.set("theme", next);
 });
 
-albumBtnDark.addEventListener("click", function (event) {
+navList.addEventListener("click", function (event) {
+    const link = event.target.closest("[data-lang]");
+    if (!link) return;
+    event.preventDefault();
+    if (getTranslate(link.dataset.lang)) {
+        storage.set("lang", link.dataset.lang);
+    }
+});
+
+albumButtons.addEventListener("click", function (event) {
     const btn = event.target.closest("button");
     if (!btn) return;
     portfolioPhoto.innerHTML = "";
-    const prev = albumBtnDark.querySelector(".active");
+    const prev = albumButtons.querySelector(".active");
     if (prev) prev.classList.remove("active");
     addImg(btn.dataset.i18);
     btn.classList.add("active");
 });
 
 menu.addEventListener("click", function () {
-    createMenu.classList.remove(createMenu.classList[1]);
+    createMenu.classList.remove("hidden");
 });
 
 close_menu.addEventListener("click", function () {
