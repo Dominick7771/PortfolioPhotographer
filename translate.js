@@ -37,7 +37,17 @@ const i18Obj = {
         'price-description-3-span-5': 'Make up, visage, hairstyle',
         'order': 'Order shooting',
         'contact-me': 'Contact me',
-        'send-message': 'Send message'
+        'send-message': 'Send message',
+        'email': 'Email',
+        'phone': 'Phone',
+        'message': 'Message',
+        'photo': 'photo',
+        'home': 'Home',
+        'main-nav': 'Main navigation',
+        'language': 'Language',
+        'light-theme': 'Light theme',
+        'open-menu': 'Open menu',
+        'close-menu': 'Close menu'
     },
     'ru': {
         'skills': 'Навыки',
@@ -77,21 +87,37 @@ const i18Obj = {
         'price-description-3-span-5': 'Макияж, визаж, прическа',
         'order': 'Заказать съемку',
         'contact-me': 'Свяжитесь со мной',
-        'send-message': 'Отправить'
+        'send-message': 'Отправить',
+        'email': 'Эл. почта',
+        'phone': 'Телефон',
+        'message': 'Сообщение',
+        'photo': 'фото',
+        'home': 'На главную',
+        'main-nav': 'Основная навигация',
+        'language': 'Язык',
+        'light-theme': 'Светлая тема',
+        'open-menu': 'Открыть меню',
+        'close-menu': 'Закрыть меню'
     }
 }
-
-const changeLanguage = document.querySelectorAll('[data-i18]');
 
 function getTranslate(lang) {
     const dict = i18Obj[lang];
     if (!dict) return false;
-    changeLanguage.forEach(element => {
+    document.querySelectorAll('[data-i18]').forEach(element => {
         element.textContent = dict[element.dataset.i18];
+    });
+    document.querySelectorAll('[data-i18-aria]').forEach(element => {
+        element.setAttribute('aria-label', dict[element.dataset.i18Aria]);
+    });
+    document.querySelectorAll('[data-i18-placeholder]').forEach(element => {
+        element.placeholder = dict[element.dataset.i18Placeholder];
     });
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-lang]').forEach(link => {
-        link.classList.toggle('active', link.dataset.lang === lang);
+        const isCurrent = link.dataset.lang === lang;
+        link.classList.toggle('active', isCurrent);
+        link.toggleAttribute('aria-current', isCurrent);
     });
     return true;
 }

@@ -59,19 +59,22 @@ body {
 
 @font-face {
     font-family:Inter;
-    src:url(assets/fonts/Inter-Bold.ttf);
+    src:url(assets/fonts/Inter-Bold.woff2) format("woff2");
+    font-display:swap;
     font-weight:700;
 }
 
 @font-face {
     font-family:Inter;
-    src:url(assets/fonts/Inter-Regular.ttf);
+    src:url(assets/fonts/Inter-Regular.woff2) format("woff2");
+    font-display:swap;
     font-weight:400;
 }
 
 @font-face {
     font-family:Merriweather;
-    src:url(assets/fonts/Merriweather-Bold.ttf);
+    src:url(assets/fonts/Merriweather-Bold.woff2) format("woff2");
+    font-display:swap;
     font-weight:700;
 }
 
@@ -135,6 +138,16 @@ body {
     color:var(--accent);
 }
 
+.logo-link {
+    display:flex;
+    width:50px;
+    min-width:0;
+}
+
+.logo-link .logo {
+    width:100%;
+}
+
 .logo {
     width:50px;
     height:50px;
@@ -155,6 +168,41 @@ body {
 .logo:hover,
 .theme-toggle:hover {
     fill:var(--accent);
+}
+
+/* Icon buttons: reset native button look, icon fills the button */
+.theme-toggle,
+.menu,
+.close_menu {
+    background:none;
+    border:0;
+    padding:0;
+    color:inherit;
+}
+
+.theme-toggle svg,
+.menu svg,
+.close_menu svg {
+    display:block;
+    width:100%;
+    height:100%;
+}
+
+:focus-visible {
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+}
+
+.visually-hidden {
+    position:absolute;
+    width:1px;
+    height:1px;
+    margin:-1px;
+    padding:0;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+    border:0;
 }
 
 .active {
@@ -282,7 +330,7 @@ body {
     width:25%;
 }
 
-.skills-items div h2 {
+.skills-items div h3 {
     font-family:Inter;
     font-style:normal;
     font-weight:700;
@@ -293,7 +341,7 @@ body {
     margin:50px 0 20px;
 }
 
-.skills-items div h3 {
+.skills-items div p {
     font-family:Inter;
     font-style:normal;
     font-weight:400;
@@ -364,6 +412,10 @@ body {
     display:flex;
     flex-wrap:wrap;
     gap:25px;
+}
+
+.portfolioPhoto img {
+    height:auto;
 }
 
 /* ---------- Video ---------- */
@@ -488,7 +540,7 @@ body {
     margin:0 20px;
 }
 
-.price-cards div h2 {
+.price-cards div h3 {
     font-family:Merriweather;
     font-style:normal;
     font-weight:700;
@@ -499,7 +551,7 @@ body {
     padding-bottom:20px;
 }
 
-.price-cards div h3 {
+.price-cards .price-value {
     font-family:Merriweather;
     font-style:normal;
     font-weight:700;

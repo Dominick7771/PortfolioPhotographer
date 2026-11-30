@@ -24,10 +24,12 @@
     <header class="header">
         <div class="container">
             <div class="content">
-                <svg class="logo">
-                    <use href="./assets/svg/sprite.svg#logo 1"></use>
-                </svg>
-                <nav class="nav">
+                <a class="logo-link" href="#hero" aria-label="Home" data-i18-aria="home">
+                    <svg class="logo" aria-hidden="true" focusable="false">
+                        <use href="./assets/svg/sprite.svg#logo 1"></use>
+                    </svg>
+                </a>
+                <nav class="nav" aria-label="Main" data-i18-aria="main-nav">
                     <ul class="nav-list">
                         <li class="nav-item"><a class="nav-link" data-i18="skills" href="#skills">Skills</a></li>
                         <li class="nav-item"><a class="nav-link" data-i18="portfolio" href="#portfolio">Portfolio</a></li>
@@ -37,28 +39,34 @@
                     </ul>
                 </nav>
                 <div class="selector">
-                    <ul class="nav-list language">
+                    <ul class="nav-list language" aria-label="Language" data-i18-aria="language">
                         <li class="nav-item"><a class="nav-link" data-lang="en" href="#">en</a></li>
-                        <li class="nav-item">/</li>
+                        <li class="nav-item" aria-hidden="true">/</li>
                         <li class="nav-item"><a class="nav-link" data-lang="ru" href="#">ru</a></li>
                     </ul>
                 </div>
-                <svg class="theme-toggle">
-                    <use href="./assets/svg/sprite.svg#carbon_sun"></use>
-                </svg>
-                <svg class="menu">
-                    <use href="./assets/svg/sprite.svg#hamburger_unvisited"></use>
-                </svg>
+                <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Light theme" data-i18-aria="light-theme">
+                    <svg aria-hidden="true" focusable="false">
+                        <use href="./assets/svg/sprite.svg#carbon_sun"></use>
+                    </svg>
+                </button>
+                <button type="button" class="menu" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu" data-i18-aria="open-menu">
+                    <svg aria-hidden="true" focusable="false">
+                        <use href="./assets/svg/sprite.svg#hamburger_unvisited"></use>
+                    </svg>
+                </button>
             </div>
         </div>
     </header>
     <main class="main">
         <div class="container">
-            <div class="menu_nav hidden">
-                <svg class="close_menu">
-                    <use href="./assets/svg/sprite.svg#close"></use>
-                </svg>
-                <ul class="nav_menu">
+            <div class="menu_nav hidden" id="mobile-menu">
+                <button type="button" class="close_menu" aria-label="Close menu" data-i18-aria="close-menu">
+                    <svg aria-hidden="true" focusable="false">
+                        <use href="./assets/svg/sprite.svg#close"></use>
+                    </svg>
+                </button>
+                <ul class="nav_menu" aria-label="Main" data-i18-aria="main-nav">
                     <li><a data-i18="skills" href="#skills">Skills</a></li>
                     <li><a data-i18="portfolio" href="#portfolio">Portfolio</a></li>
                     <li><a data-i18="video" href="#video">Video</a></li>
@@ -68,8 +76,8 @@
             </div>
             <section class="hero section" id="hero">
                 <h1 class="hero-title" data-i18="hero-title">Alexa Rise</h1>
-                <h2 class="hero-text" data-i18="hero-text">Save sincere emotions, romantic feelings and happy moments of life together with professional
-                    photographer Alexa Rise</h2>
+                <p class="hero-text" data-i18="hero-text">Save sincere emotions, romantic feelings and happy moments of life together with professional
+                    photographer Alexa Rise</p>
                 <button class="hero-btn" data-i18="hire">Hire me</button>
             </section>
             <section class="skills section" id="skills">
@@ -78,32 +86,32 @@
                 </div>
                 <div class="skills-items">
                     <div class="photography-section">
-                        <svg class="camera">
+                        <svg class="camera" aria-hidden="true" focusable="false">
                             <use href="./assets/svg/sprite.svg#camera 1"></use>
                         </svg>
-                        <h2 data-i18="skill-title-1">Digital photography</h2>
-                        <h3 data-i18="skill-text-1">High-quality photos in the studio and on the nature</h3>
+                        <h3 data-i18="skill-title-1">Digital photography</h3>
+                        <p data-i18="skill-text-1">High-quality photos in the studio and on the nature</p>
                     </div>
                     <div class="video-section">
-                        <svg class="video">
+                        <svg class="video" aria-hidden="true" focusable="false">
                             <use href="./assets/svg/sprite.svg#video 1"></use>
                         </svg>
-                        <h2 data-i18="skill-title-2">Video shooting</h2>
-                        <h3 data-i18="skill-text-2">Capture your moments so that they always stay with you</h3>
+                        <h3 data-i18="skill-title-2">Video shooting</h3>
+                        <p data-i18="skill-text-2">Capture your moments so that they always stay with you</p>
                     </div>
                     <div class="image-section">
-                        <svg class="image">
+                        <svg class="image" aria-hidden="true" focusable="false">
                             <use href="./assets/svg/sprite.svg#image 1"></use>
                         </svg>
-                        <h2 data-i18="skill-title-3">Retouch</h2>
-                        <h3 data-i18="skill-text-3">I strive to make photography surpass reality</h3>
+                        <h3 data-i18="skill-title-3">Retouch</h3>
+                        <p data-i18="skill-text-3">I strive to make photography surpass reality</p>
                     </div>
                     <div class="audio-section">
-                        <svg class="mic">
+                        <svg class="mic" aria-hidden="true" focusable="false">
                             <use href="./assets/svg/sprite.svg#mic 1"></use>
                         </svg>
-                        <h2 data-i18="skill-title-4">Audio</h2>
-                        <h3 data-i18="skill-text-4">Professional sounds recording for video, advertising, portfolio</h3>
+                        <h3 data-i18="skill-title-4">Audio</h3>
+                        <p data-i18="skill-text-4">Professional sounds recording for video, advertising, portfolio</p>
                     </div>
                 </div>
             </section>
@@ -112,10 +120,10 @@
                     <h2 data-i18="portfolio" class="section-title">Portfolio</h2>
                 </div>
                 <div class="album-buttons">
-                    <button data-i18="winter">Winter</button>
-                    <button data-i18="spring">Spring</button>
-                    <button data-i18="summer">Summer</button>
-                    <button data-i18="autumn" class="active">Autumn</button>
+                    <button type="button" aria-pressed="false" data-i18="winter">Winter</button>
+                    <button type="button" aria-pressed="false" data-i18="spring">Spring</button>
+                    <button type="button" aria-pressed="false" data-i18="summer">Summer</button>
+                    <button type="button" aria-pressed="true" data-i18="autumn" class="active">Autumn</button>
                 </div>
                 <div class="portfolioPhoto"></div>
             </section>
@@ -148,8 +156,8 @@
                 </div>
                 <div class="price-cards">
                     <div class="standardCart">
-                        <h2>Standart</h2>
-                        <h3>500 $</h3>
+                        <h3>Standard</h3>
+                        <p class="price-value">500 $</p>
                         <span data-i18="price-description-1-span-1">One location</span>
                         <span data-i18="price-description-1-span-2">120 photos in color</span>
                         <span data-i18="price-description-1-span-3">12 photos in retouch</span>
@@ -158,8 +166,8 @@
                         <button data-i18="order">Order shooting</button>
                     </div>
                     <div class="premiumCart">
-                        <h2>Premium</h2>
-                        <h3>700 $</h3>
+                        <h3>Premium</h3>
+                        <p class="price-value">700 $</p>
                         <span data-i18="price-description-2-span-1">One or two locations</span>
                         <span data-i18="price-description-2-span-2">200 photos in color</span>
                         <span data-i18="price-description-2-span-3">20 photos in retouch</span>
@@ -168,8 +176,8 @@
                         <button data-i18="order">Order shooting</button>
                     </div>
                     <div class="goldCart">
-                        <h2>Gold</h2>
-                        <h3>1000 $</h3>
+                        <h3>Gold</h3>
+                        <p class="price-value">1000 $</p>
                         <span data-i18="price-description-3-span-1">Three locations or more</span>
                         <span data-i18="price-description-3-span-2">300 photos in color</span>
                         <span data-i18="price-description-3-span-3">50 photos in retouch</span>
@@ -182,10 +190,13 @@
             <section class="contacts section" id="contacts">
                 <form class="form" action="mailto:test@gmail.com">
                     <h2 data-i18="contact-me">Contact me</h2>
-                    <input type="email" placeholder="Email">
-                    <input type="tel" placeholder="Phone">
-                    <textarea name="Message" id="message" cols="30" rows="5" placeholder="Message"></textarea>
-                    <button data-i18="send-message">Send message</button>
+                    <label class="visually-hidden" for="email" data-i18="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required placeholder="Email" data-i18-placeholder="email">
+                    <label class="visually-hidden" for="phone" data-i18="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="Phone" data-i18-placeholder="phone">
+                    <label class="visually-hidden" for="message" data-i18="message">Message</label>
+                    <textarea name="message" id="message" cols="30" rows="5" required placeholder="Message" data-i18-placeholder="message"></textarea>
+                    <button type="submit" data-i18="send-message">Send message</button>
                 </form>
             </section>
         </div>
@@ -202,23 +213,23 @@
                     <span>Rolling Scopes School</span>
                 </div>
                 <div class="right">
-                    <a href="https://www.instagram.com/">
-                        <svg class="footer-icon">
+                    <a href="https://www.instagram.com/" aria-label="Instagram">
+                        <svg class="footer-icon" aria-hidden="true" focusable="false">
                             <use href="./assets/svg/sprite.svg#inst 1"></use>
                         </svg>
                     </a>
-                    <a href="https://www.facebook.com/">
-                        <svg class="footer-icon">
+                    <a href="https://www.facebook.com/" aria-label="Facebook">
+                        <svg class="footer-icon" aria-hidden="true" focusable="false">
                             <use href="./assets/svg/sprite.svg#fb 1"></use>
                         </svg>
                     </a>
-                    <a href="https://twitter.com/">
-                        <svg class="footer-icon">
+                    <a href="https://twitter.com/" aria-label="Twitter">
+                        <svg class="footer-icon" aria-hidden="true" focusable="false">
                             <use href="./assets/svg/sprite.svg#tw 1"></use>
                         </svg>
                     </a>
-                    <a href="https://www.pinterest.com/">
-                        <svg class="footer-icon">
+                    <a href="https://www.pinterest.com/" aria-label="Pinterest">
+                        <svg class="footer-icon" aria-hidden="true" focusable="false">
                             <use href="./assets/svg/sprite.svg#pinterest 1"></use>
                         </svg>
                     </a>
