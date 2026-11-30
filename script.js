@@ -34,10 +34,6 @@ function iteration(first, second, count) {
     }
 }
 
-function removeClassActive() {
-    let btn = document.querySelector(".active");
-    btn.classList.remove("active");
-}
 
 themeSelector.addEventListener("click", changeThemes);
 
@@ -46,42 +42,13 @@ navList.addEventListener("click", function (event) {
 });
 
 albumBtnDark.addEventListener("click", function (event) {
+    const btn = event.target.closest("button");
+    if (!btn) return;
     portfolioPhoto.innerHTML = "";
-    removeClassActive();
-    switch (event.path[0].innerText) {
-        case "Winter":
-            addImg("winter");
-            event.path[0].classList.add("active");
-            break;
-        case "Зима":
-            addImg("winter");
-            event.path[0].classList.add("active");
-            break;
-        case "Spring":
-            addImg("spring");
-            event.path[0].classList.add("active");
-            break;
-        case "Весна":
-            addImg("spring");
-            event.path[0].classList.add("active");
-            break;
-        case "Summer":
-            addImg("summer");
-            event.path[0].classList.add("active");
-            break;
-        case "Лето":
-            addImg("summer");
-            event.path[0].classList.add("active");
-            break;
-        case "Autumn":
-            addImg("autumn");
-            event.path[0].classList.add("active");
-            break;
-        case "Осень":
-            addImg("autumn");
-            event.path[0].classList.add("active");
-            break;
-    }
+    const prev = albumBtnDark.querySelector(".active");
+    if (prev) prev.classList.remove("active");
+    addImg(btn.dataset.i18);
+    btn.classList.add("active");
 });
 
 menu.addEventListener("click", function () {

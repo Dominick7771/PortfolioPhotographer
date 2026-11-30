@@ -56,17 +56,18 @@ function videoProgress() {
     currTime.innerHTML = videoTime(videoPlayer.currentTime);
 }
 
-//Перематываем
-function videoChangeTime(e) {
-    let mouseX = Math.floor(e.pageX - progressBar.offsetLeft);
-    let progress = mouseX / (progressBar.offsetWidth / 100);
-    videoPlayer.currentTime = videoPlayer.duration * (progress / 100);
+//Перематываем (клик и перетаскивание ползунка)
+function videoChangeTime() {
+    range();
+    if (videoPlayer.duration) {
+        videoPlayer.currentTime = videoPlayer.duration * (progressBar.value / 100);
+    }
 }
 
 //Отображение времени
 videoPlayer.addEventListener('timeupdate',videoProgress);
 //Перемотка
-progressBar.addEventListener('click',videoChangeTime);
+progressBar.addEventListener('input',videoChangeTime);
 
 function range() {
     let value = progressBar.value
