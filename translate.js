@@ -12,7 +12,7 @@ const i18Obj = {
         'skill-text-1': 'High-quality photos in the studio and on the nature',
         'skill-title-2': 'Video shooting',
         'skill-text-2': 'Capture your moments so that they always stay with you',
-        'skill-title-3': 'Rotouch',
+        'skill-title-3': 'Retouch',
         'skill-text-3': 'I strive to make photography surpass reality',
         'skill-title-4': 'Audio',
         'skill-text-4': 'Professional sounds recording for video, advertising, portfolio',
@@ -37,7 +37,17 @@ const i18Obj = {
         'price-description-3-span-5': 'Make up, visage, hairstyle',
         'order': 'Order shooting',
         'contact-me': 'Contact me',
-        'send-message': 'Send message'
+        'send-message': 'Send message',
+        'email': 'Email',
+        'phone': 'Phone',
+        'message': 'Message',
+        'photo': 'photo',
+        'home': 'Home',
+        'main-nav': 'Main navigation',
+        'language': 'Language',
+        'light-theme': 'Light theme',
+        'open-menu': 'Open menu',
+        'close-menu': 'Close menu'
     },
     'ru': {
         'skills': 'Навыки',
@@ -77,14 +87,37 @@ const i18Obj = {
         'price-description-3-span-5': 'Макияж, визаж, прическа',
         'order': 'Заказать съемку',
         'contact-me': 'Свяжитесь со мной',
-        'send-message': 'Отправить'
+        'send-message': 'Отправить',
+        'email': 'Эл. почта',
+        'phone': 'Телефон',
+        'message': 'Сообщение',
+        'photo': 'фото',
+        'home': 'На главную',
+        'main-nav': 'Основная навигация',
+        'language': 'Язык',
+        'light-theme': 'Светлая тема',
+        'open-menu': 'Открыть меню',
+        'close-menu': 'Закрыть меню'
     }
 }
 
-let changeLanguage = document.querySelectorAll('[data-i18]');
-
-function getTranslate(key) {
-    changeLanguage.forEach(elements => {
-        elements.textContent = i18Obj[key][elements.dataset.i18];
-    })
+function getTranslate(lang) {
+    const dict = i18Obj[lang];
+    if (!dict) return false;
+    document.querySelectorAll('[data-i18]').forEach(element => {
+        element.textContent = dict[element.dataset.i18];
+    });
+    document.querySelectorAll('[data-i18-aria]').forEach(element => {
+        element.setAttribute('aria-label', dict[element.dataset.i18Aria]);
+    });
+    document.querySelectorAll('[data-i18-placeholder]').forEach(element => {
+        element.placeholder = dict[element.dataset.i18Placeholder];
+    });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(link => {
+        const isCurrent = link.dataset.lang === lang;
+        link.classList.toggle('active', isCurrent);
+        link.toggleAttribute('aria-current', isCurrent);
+    });
+    return true;
 }
